@@ -67,10 +67,7 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">{{ t('demand.demandForecasts') }}</h3>
-        </div>
+      <CollapsibleCard :title="t('demand.demandForecasts')">
         <div class="table-container">
           <table>
             <thead>
@@ -105,7 +102,7 @@
             </tbody>
           </table>
         </div>
-      </div>
+      </CollapsibleCard>
     </div>
   </div>
 </template>
@@ -115,9 +112,13 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import CollapsibleCard from '../components/CollapsibleCard.vue'
 
 export default {
   name: 'Demand',
+  components: {
+    CollapsibleCard
+  },
   setup() {
     const { t } = useI18n()
     const loading = ref(true)

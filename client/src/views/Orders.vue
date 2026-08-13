@@ -27,10 +27,7 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">{{ t('orders.allOrders') }} ({{ orders.length }})</h3>
-        </div>
+      <CollapsibleCard :title="t('orders.allOrders')" :badge="orders.length">
         <div class="table-container">
           <table class="orders-table">
             <thead>
@@ -73,7 +70,7 @@
             </tbody>
           </table>
         </div>
-      </div>
+      </CollapsibleCard>
     </div>
   </div>
 </template>
@@ -83,9 +80,13 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import CollapsibleCard from '../components/CollapsibleCard.vue'
 
 export default {
   name: 'Orders',
+  components: {
+    CollapsibleCard
+  },
   setup() {
     const { t, currentCurrency, translateProductName, translateCustomerName } = useI18n()
 

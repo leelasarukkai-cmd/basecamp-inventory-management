@@ -7,9 +7,8 @@
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
-      <!-- Key Performance Indicators -->
-      <div class="kpi-section">
-        <h3 class="section-title">{{ t('dashboard.kpi.title') }}</h3>
+      <!-- Collapsible dashboard sections (default collapsed) -->
+      <CollapsibleCard :title="t('dashboard.kpi.title')">
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-header">
@@ -66,20 +65,10 @@
             </div>
           </div>
         </div>
-      </div>
+      </CollapsibleCard>
 
-      <!-- Summary Section -->
-      <div class="summary-section">
-        <h3 class="section-title">{{ t('dashboard.summary.title') }}</h3>
-      </div>
-
-      <!-- Charts Grid -->
-      <div class="charts-grid">
-        <!-- Order Health Dashboard -->
-        <div class="card chart-card">
-          <div class="card-header">
-            <h3 class="card-title">{{ t('dashboard.orderHealth.title') }}</h3>
-          </div>
+      <!-- Order Health Dashboard -->
+      <CollapsibleCard :title="t('dashboard.orderHealth.title')">
           <div class="chart-content">
             <div class="order-health-container">
               <!-- Left: Donut Chart -->
@@ -135,13 +124,10 @@
               </div>
             </div>
           </div>
-        </div>
+      </CollapsibleCard>
 
-        <!-- Inventory by Category -->
-        <div class="card chart-card">
-          <div class="card-header">
-            <h3 class="card-title">{{ t('dashboard.inventoryValue.title') }}</h3>
-          </div>
+      <!-- Inventory by Category -->
+      <CollapsibleCard :title="t('dashboard.inventoryValue.title')">
           <div class="chart-content">
             <div class="horizontal-bar-chart" v-if="categoryData.length > 0">
               <div v-for="cat in categoryData" :key="cat.name" class="h-bar-item">
@@ -155,13 +141,10 @@
             </div>
             <div v-else class="no-data">{{ t('dashboard.inventoryShortages.noData') }}</div>
           </div>
-        </div>
+      </CollapsibleCard>
 
-        <!-- Inventory Shortages -->
-        <div class="card chart-card full-width">
-          <div class="card-header">
-            <h3 class="card-title">{{ t('dashboard.inventoryShortages.title') }} ({{ backlogItems.length }})</h3>
-          </div>
+      <!-- Inventory Shortages -->
+      <CollapsibleCard :title="t('dashboard.inventoryShortages.title')" :badge="backlogItems.length">
           <div v-if="backlogItems.length === 0" class="no-backlog">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="success-icon">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
@@ -228,13 +211,10 @@
               </tbody>
             </table>
           </div>
-        </div>
+      </CollapsibleCard>
 
-        <!-- Top Products Table -->
-        <div class="card chart-card full-width">
-          <div class="card-header">
-            <h3 class="card-title">{{ t('dashboard.topProducts.title') }}</h3>
-          </div>
+      <!-- Top Products Table -->
+      <CollapsibleCard :title="t('dashboard.topProducts.title')">
           <div class="table-container">
             <table>
               <thead>
@@ -270,8 +250,7 @@
               </tbody>
             </table>
           </div>
-        </div>
-      </div>
+      </CollapsibleCard>
     </div>
 
     <ProductDetailModal
@@ -304,12 +283,14 @@ import { useI18n } from '../composables/useI18n'
 import { formatCurrency } from '../utils/currency'
 import ProductDetailModal from '../components/ProductDetailModal.vue'
 import BacklogDetailModal from '../components/BacklogDetailModal.vue'
+import CollapsibleCard from '../components/CollapsibleCard.vue'
 
 export default {
   name: 'Dashboard',
   components: {
     ProductDetailModal,
     BacklogDetailModal,
+    CollapsibleCard,
   },
   setup() {
     const { t, currentCurrency, translateProductName, translateWarehouse } = useI18n()

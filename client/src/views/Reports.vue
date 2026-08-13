@@ -9,10 +9,7 @@
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
       <!-- Quarterly Performance -->
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Quarterly Performance</h3>
-        </div>
+      <CollapsibleCard title="Quarterly Performance">
         <div class="table-container">
           <table class="reports-table">
             <thead>
@@ -39,13 +36,10 @@
             </tbody>
           </table>
         </div>
-      </div>
+      </CollapsibleCard>
 
       <!-- Monthly Trends Chart -->
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Monthly Revenue Trend</h3>
-        </div>
+      <CollapsibleCard title="Monthly Revenue Trend">
         <div class="chart-container">
           <div class="bar-chart">
             <div v-for="(month, index) in monthlyData" :key="index" class="bar-wrapper">
@@ -60,13 +54,10 @@
             </div>
           </div>
         </div>
-      </div>
+      </CollapsibleCard>
 
       <!-- Month-over-Month Comparison -->
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Month-over-Month Analysis</h3>
-        </div>
+      <CollapsibleCard title="Month-over-Month Analysis">
         <div class="table-container">
           <table class="reports-table">
             <thead>
@@ -99,7 +90,7 @@
             </tbody>
           </table>
         </div>
-      </div>
+      </CollapsibleCard>
 
       <!-- Summary Stats -->
       <div class="stats-grid">
@@ -126,9 +117,13 @@
 
 <script>
 import axios from 'axios'
+import CollapsibleCard from '../components/CollapsibleCard.vue'
 
 export default {
   name: 'Reports',
+  components: {
+    CollapsibleCard
+  },
   data() {
     return {
       loading: true,

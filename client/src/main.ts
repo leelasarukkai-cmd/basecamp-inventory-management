@@ -1,0 +1,31 @@
+import { createApp } from 'vue'
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import App from './App.vue'
+import Dashboard from './views/Dashboard.vue'
+import Inventory from './views/Inventory.vue'
+import Orders from './views/Orders.vue'
+import Demand from './views/Demand.vue'
+import Spending from './views/Spending.vue'
+import Reports from './views/Reports.vue'
+import { initTheme } from './composables/useTheme'
+
+const routes: RouteRecordRaw[] = [
+  { path: '/', component: Dashboard },
+  { path: '/inventory', component: Inventory },
+  { path: '/orders', component: Orders },
+  { path: '/demand', component: Demand },
+  { path: '/spending', component: Spending },
+  { path: '/reports', component: Reports },
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+})
+
+// Apply persisted theme before mount to avoid a flash of the wrong theme.
+initTheme()
+
+const app = createApp(App)
+app.use(router)
+app.mount('#app')
