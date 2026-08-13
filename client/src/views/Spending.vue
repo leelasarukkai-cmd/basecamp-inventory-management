@@ -36,13 +36,10 @@
       </div>
 
       <!-- Monthly Revenue vs Cost Chart -->
-      <div class="card chart-card">
-        <div class="card-header">
-          <h3 class="card-title">{{ t('finance.revenueVsCosts.title') }}</h3>
-          <div class="chart-legend">
-            <span class="legend-item"><span class="legend-dot revenue-color"></span>{{ t('finance.revenueVsCosts.revenue') }}</span>
-            <span class="legend-item"><span class="legend-dot cost-color"></span>{{ t('finance.revenueVsCosts.costs') }}</span>
-          </div>
+      <CollapsibleCard :title="t('finance.revenueVsCosts.title')">
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-dot revenue-color"></span>{{ t('finance.revenueVsCosts.revenue') }}</span>
+          <span class="legend-item"><span class="legend-dot cost-color"></span>{{ t('finance.revenueVsCosts.costs') }}</span>
         </div>
         <div class="chart-container">
           <div class="bar-chart">
@@ -64,18 +61,15 @@
             </div>
           </div>
         </div>
-      </div>
+      </CollapsibleCard>
 
       <!-- Monthly Cost Flow Chart -->
-      <div class="card chart-card">
-        <div class="card-header">
-          <h3 class="card-title">{{ t('finance.monthlyCostFlow.title') }}</h3>
-          <div class="chart-legend">
-            <span class="legend-item"><span class="legend-dot procurement"></span>{{ t('finance.monthlyCostFlow.procurement') }}</span>
-            <span class="legend-item"><span class="legend-dot operational"></span>{{ t('finance.monthlyCostFlow.operational') }}</span>
-            <span class="legend-item"><span class="legend-dot labor"></span>{{ t('finance.monthlyCostFlow.labor') }}</span>
-            <span class="legend-item"><span class="legend-dot overhead"></span>{{ t('finance.monthlyCostFlow.overhead') }}</span>
-          </div>
+      <CollapsibleCard :title="t('finance.monthlyCostFlow.title')">
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-dot procurement"></span>{{ t('finance.monthlyCostFlow.procurement') }}</span>
+          <span class="legend-item"><span class="legend-dot operational"></span>{{ t('finance.monthlyCostFlow.operational') }}</span>
+          <span class="legend-item"><span class="legend-dot labor"></span>{{ t('finance.monthlyCostFlow.labor') }}</span>
+          <span class="legend-item"><span class="legend-dot overhead"></span>{{ t('finance.monthlyCostFlow.overhead') }}</span>
         </div>
         <div class="chart-container">
           <div class="bar-chart">
@@ -100,14 +94,11 @@
             </div>
           </div>
         </div>
-      </div>
+      </CollapsibleCard>
 
       <div class="two-column-grid">
         <!-- Category Spending Breakdown -->
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">{{ t('finance.categorySpending.title') }}</h3>
-          </div>
+        <CollapsibleCard :title="t('finance.categorySpending.title')">
           <div class="category-list">
             <div v-for="category in categorySpending" :key="category.category" class="category-item">
               <div class="category-info">
@@ -125,13 +116,10 @@
               </div>
             </div>
           </div>
-        </div>
+        </CollapsibleCard>
 
         <!-- Recent Transactions -->
-        <div class="card transactions-card">
-          <div class="card-header">
-            <h3 class="card-title">{{ t('finance.transactions.title') }}</h3>
-          </div>
+        <CollapsibleCard :title="t('finance.transactions.title')">
           <div class="transactions-table-container">
             <table class="transactions-table">
               <thead>
@@ -159,7 +147,7 @@
               </tbody>
             </table>
           </div>
-        </div>
+        </CollapsibleCard>
       </div>
     </div>
 
@@ -178,11 +166,13 @@ import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
 import { formatCurrency as formatCurrencyUtil } from '../utils/currency'
 import CostDetailModal from '../components/CostDetailModal.vue'
+import CollapsibleCard from '../components/CollapsibleCard.vue'
 
 export default {
   name: 'Spending',
   components: {
-    CostDetailModal
+    CostDetailModal,
+    CollapsibleCard
   },
   setup() {
     const { t, currentCurrency } = useI18n()

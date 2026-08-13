@@ -26,6 +26,7 @@
         </router-link>
       </nav>
       <div class="sidebar-footer">
+        <ThemeToggle />
         <LanguageSwitcher />
         <ProfileMenu
           @show-profile-details="showProfileDetails = true"
@@ -56,7 +57,7 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { api } from './api'
 import { useAuth } from './composables/useAuth'
@@ -66,6 +67,7 @@ import ProfileMenu from './components/ProfileMenu.vue'
 import ProfileDetailsModal from './components/ProfileDetailsModal.vue'
 import TasksModal from './components/TasksModal.vue'
 import LanguageSwitcher from './components/LanguageSwitcher.vue'
+import ThemeToggle from './components/ThemeToggle.vue'
 
 export default {
   name: 'App',
@@ -74,7 +76,8 @@ export default {
     ProfileMenu,
     ProfileDetailsModal,
     TasksModal,
-    LanguageSwitcher
+    LanguageSwitcher,
+    ThemeToggle
   },
   setup() {
     const { currentUser } = useAuth()
@@ -165,23 +168,23 @@ export default {
 
 <style>
 :root {
-  /* Color — baby pink theme */
-  --ink: #4a1233;         /* primary text / headings (deep plum for contrast) */
-  --ink-2: #6b2447;       /* body text */
-  --muted: #9d5a76;       /* secondary / labels */
-  --faint: #c98fab;       /* placeholder / icons */
-  --line: #f6c9da;        /* borders / dividers */
-  --line-2: #efb0cb;      /* input borders */
-  --bg: #ffe4ec;          /* app background (baby pink) */
-  --panel: #fff6fa;       /* cards / surfaces (pale pink) */
-  --panel-2: #ffe9f2;     /* subtle fills / tracks */
-  --brand: #d6336c;       /* primary action / active (deep rose) */
-  --brand-2: #ec4899;     /* accents / focus ring */
-  --brand-soft: #ffd6e6;  /* active/hover tint */
-  --success: #059669; --success-soft: #d1fae5; --success-ink: #065f46;
-  --warn: #d97706;    --warn-soft: #fed7aa;    --warn-ink: #92400e;
-  --danger: #dc2626;  --danger-soft: #fecaca;  --danger-ink: #991b1b;
-  --info-soft: #ffd6e6; --info-ink: #c2185b;
+  /* Color — chic French minimalist: white + soft grey with a baby-pink accent */
+  --ink: #2b2a2e;         /* primary text / headings (warm soft-black) */
+  --ink-2: #55535b;       /* body text */
+  --muted: #928f99;       /* secondary / labels (grey) */
+  --faint: #bdbac4;       /* placeholder / icons */
+  --line: #eee7ea;        /* borders / dividers (soft warm grey) */
+  --line-2: #e3dbe0;      /* input borders */
+  --bg: #faf8f9;          /* app background (warm white, not pink) */
+  --panel: #ffffff;       /* cards / surfaces */
+  --panel-2: #f7f1f4;     /* subtle fills / tracks (blush grey) */
+  --brand: #d06a92;       /* primary action / active (chic rose, legible on white) */
+  --brand-2: #e08fae;     /* accents / focus ring */
+  --brand-soft: #fce7ef;  /* baby-pink active / hover tint */
+  --success: #4f9d84; --success-soft: #e2f2ec; --success-ink: #276b56;
+  --warn: #c98a3a;    --warn-soft: #f8ecd9;    --warn-ink: #875a1c;
+  --danger: #cf5a6b;  --danger-soft: #fbe4e7;  --danger-ink: #9c3341;
+  --info-soft: #fce7ef; --info-ink: #b04b74;
 
   /* Space — 4/8px grid */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
@@ -189,10 +192,10 @@ export default {
   /* Radius */
   --r-sm: 6px; --r: 10px; --r-lg: 14px; --r-pill: 9999px;
 
-  /* Shadow */
-  --sh-1: 0 1px 2px rgba(157,45,90,.06), 0 1px 3px rgba(157,45,90,.08);
-  --sh-2: 0 4px 12px rgba(157,45,90,.10);
-  --sh-pop: 0 12px 32px rgba(157,45,90,.20);
+  /* Shadow — soft, minimal */
+  --sh-1: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.06);
+  --sh-2: 0 4px 14px rgba(15,23,42,.08);
+  --sh-pop: 0 16px 40px rgba(15,23,42,.16);
 
   /* Type scale */
   --fs-xs: .75rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.125rem;
@@ -200,6 +203,30 @@ export default {
 
   /* Shell */
   --sidebar-w: 248px;
+}
+
+/* Dark mode — set on <html data-theme="dark"> by useTheme() — warm near-black + baby pink */
+:root[data-theme="dark"] {
+  --ink: #f5f1f3;
+  --ink-2: #d6cfd3;
+  --muted: #9f97a1;
+  --faint: #6d6672;
+  --line: #2a2530;
+  --line-2: #3a3341;
+  --bg: #17141a;
+  --panel: #1f1b24;
+  --panel-2: #282331;
+  --brand: #f0a8c4;
+  --brand-2: #f4bcd2;
+  --brand-soft: #33222d;
+  --success: #6bbfa3; --success-soft: #16302a; --success-ink: #9fdcc8;
+  --warn: #e0b874;    --warn-soft: #332813;    --warn-ink: #f2cf92;
+  --danger: #e88a97;  --danger-soft: #35201f;  --danger-ink: #f2b3bc;
+  --info-soft: #33222d; --info-ink: #f0a8c4;
+
+  --sh-1: 0 1px 2px rgba(0,0,0,.32), 0 1px 3px rgba(0,0,0,.38);
+  --sh-2: 0 4px 14px rgba(0,0,0,.44);
+  --sh-pop: 0 16px 40px rgba(0,0,0,.58);
 }
 
 * {
@@ -214,6 +241,7 @@ body {
   color: var(--ink-2);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* ===== Shell: left sidebar ===== */

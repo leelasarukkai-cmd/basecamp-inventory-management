@@ -8,9 +8,8 @@
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
-      <div class="card">
+      <CollapsibleCard :title="t('inventory.stockLevels')" :badge="`${filteredItems.length} ${t('inventory.skus')}`">
         <div class="card-header">
-          <h3 class="card-title">{{ t('inventory.stockLevels') }} ({{ filteredItems.length }} {{ t('inventory.skus') }})</h3>
           <div class="search-box">
             <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
@@ -72,7 +71,7 @@
             </tbody>
           </table>
         </div>
-      </div>
+      </CollapsibleCard>
     </div>
 
     <InventoryDetailModal
@@ -89,11 +88,13 @@ import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
 import InventoryDetailModal from '../components/InventoryDetailModal.vue'
+import CollapsibleCard from '../components/CollapsibleCard.vue'
 
 export default {
   name: 'Inventory',
   components: {
-    InventoryDetailModal
+    InventoryDetailModal,
+    CollapsibleCard
   },
   setup() {
     const { t, currentCurrency, translateProductName, translateWarehouse } = useI18n()
